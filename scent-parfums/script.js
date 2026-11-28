@@ -150,7 +150,7 @@ function slug(s){
 }
 
 function imagePath(p){
-  return images/${slug(p.brand)}-${slug(p.name)}-${p.ml}ml.jpg;
+ return 'images/' + slug(p.brand) + '-' + slug(p.name) + '-' + p.ml + 'ml.jpg';
 }
 function options(){
 const available=rows.filter(p=>(!category.value||p.category===category.value)&&(!gender.value||p.gender===gender.value));
