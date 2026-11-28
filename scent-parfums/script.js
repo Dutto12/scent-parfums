@@ -139,7 +139,19 @@ add(D,F,'Yves Saint Laurent',90,"Black Opium EDP;Black Opium Over Red EDP;Libre 
 
 const search=document.getElementById('search'),category=document.getElementById('category'),gender=document.getElementById('gender'),brand=document.getElementById('brand'),size=document.getElementById('size'),grid=document.getElementById('product-grid'),count=document.getElementById('result-count'),more=document.getElementById('show-more');
 const cart=[];let visible=24;
-const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function slug(s){
+  return String(s)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase()
+    .replace(/&/g,'and')
+    .replace(/[^a-z0-9]+/g,'-')
+    .replace(/^-|-$/g,'');
+}
+
+function imagePath(p){
+  return images/${slug(p.brand)}-${slug(p.name)}-${p.ml}ml.jpg;
+}
 function options(){
 const available=rows.filter(p=>(!category.value||p.category===category.value)&&(!gender.value||p.gender===gender.value));
 const previous=brand.value;
