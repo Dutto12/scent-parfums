@@ -139,8 +139,6 @@ add(D,F,'Yves Saint Laurent',90,"Black Opium EDP;Black Opium Over Red EDP;Libre 
 
 const search=document.getElementById('search'),category=document.getElementById('category'),gender=document.getElementById('gender'),brand=document.getElementById('brand'),size=document.getElementById('size'),grid=document.getElementById('product-grid'),count=document.getElementById('result-count'),more=document.getElementById('show-more');
 const cart=[];let visible=24;
-const productImages=new Map();
-
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function options(){
 const available=rows.filter(p=>(!category.value||p.category===category.value)&&(!gender.value||p.gender===gender.value));
@@ -164,7 +162,9 @@ chips();const data=filtered();grid.innerHTML='';count.textContent=data.length+' 
 if(!data.length){grid.innerHTML='<p class="empty">No hay perfumes que coincidan con estos filtros. Prueba otra búsqueda.</p>'}
 data.slice(0,visible).forEach(p=>{
 const card=document.createElement('article');card.className='card canva-card';
-const photo=document.createElement('div');photo.className='photo canva-image'+(p.brand==='Al Haramain'&&p.name==='AMBER OUD AQUA DUBAI'?' selected-product-photo':'');photo.setAttribute('aria-label','Imagen de '+p.name);const image=document.createElement('img');image.id='product-image-'+p.id;image.className='canva-image';image.alt='Imagen de '+p.brand+' '+p.name;image.loading='lazy';const placeholder=document.createElement('span');placeholder.textContent='Imagen del producto · recomendado: 240 × 240 px';if(productImages.has(p.id)){image.src=productImages.get(p.id);photo.classList.add('has-image')}else image.hidden=true;photo.append(image,placeholder);
+const photo=document.createElement('div');photo.className='photo canva-image'+(p.brand==='Al Haramain'&&p.name==='AMBER OUD AQUA DUBAI'?' selected-product-photo':'');photo.setAttribute('aria-label','Imagen de '+p.name);const image=document.createElement('img');image.id='product-image-'+p.id;image.className='canva-image';image.alt='Imagen de '+p.brand+' '+p.name;image.loading='lazy';const placeholder=document.createElement('span');placeholder.textContent='Imagen del producto · recomendado: 240 × 240 px';image.src=imagePath(p);
+image.onload=()=>photo.classList.add('has-image');
+image.onerror=()=>{image.hidden=true};photo.append(image,placeholder);
 const body=document.createElement('div');body.className='card-body';
 const br=document.createElement('div');br.className='brand canva-text';br.textContent=p.brand;
 const title=document.createElement('h3');title.className='canva-text';title.textContent=p.name;
